@@ -1,0 +1,145 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#1e2233">
+<meta name="robots" content="noindex">
+<title>CircuitLab 试用反馈</title>
+<style>
+:root{--bg:#1e2233;--panel:#272e45;--line:#3f506f;--text:#ebebeb;--soft:#aab1c8;--amber:#e49f44;--green:#46e08f;--red:#ff8f8f}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--text);font:16px/1.7 "Microsoft YaHei","PingFang SC",system-ui,sans-serif}
+main{max-width:680px;margin:0 auto;padding:32px 16px 64px}
+h1{font-size:28px;line-height:1.3;margin:0 0 8px}
+h2{font-size:18px;margin:0 0 4px}
+p{margin:0 0 12px}
+.soft{color:var(--soft);font-size:14px}
+a{color:var(--amber)}
+section,fieldset{border:1px solid var(--line);border-radius:8px;background:var(--panel);padding:18px 16px;margin:16px 0;min-width:0}
+legend{float:left;width:100%;padding:0;margin:0 0 10px;font-weight:700;font-size:17px}
+legend + *{clear:both}
+ol{margin:8px 0 0;padding-left:22px}
+.row{display:flex;flex-wrap:wrap;gap:8px}
+.row + .row-label,.row-label{margin:14px 0 6px;font-size:15px;clear:both}
+.opt{position:relative}
+.opt input{position:absolute;inset:0;opacity:0;width:100%;height:100%;margin:0;cursor:pointer}
+.opt span{display:block;min-height:44px;padding:9px 14px;border:1px solid var(--line);border-radius:6px}
+.opt input:checked + span{background:var(--amber);border-color:var(--amber);color:#1e2233;font-weight:700}
+.opt input:focus-visible + span,textarea:focus-visible,button:focus-visible{outline:3px solid var(--green);outline-offset:2px}
+label.q{display:block;font-weight:700;font-size:17px;margin-bottom:8px}
+textarea{width:100%;min-height:92px;padding:10px 12px;border:1px solid var(--line);border-radius:6px;background:var(--bg);color:var(--text);font:inherit;resize:vertical}
+textarea::placeholder{color:#8f97b3}
+button{min-height:48px;padding:10px 22px;border:0;border-radius:6px;background:var(--amber);color:#1e2233;font-family:inherit;font-size:17px;font-weight:700;line-height:1.5;cursor:pointer}
+#msg{margin:12px 0 0;min-height:27px}
+#msg.ok{color:var(--green)}#msg.err{color:var(--red)}
+#out{min-height:330px;font-size:14px;margin-top:12px}
+</style>
+</head>
+<body>
+<main>
+<h1>CircuitLab 试用反馈</h1>
+<p>谢谢你来试用。好用、难用都请直说，卡住的地方对我最有帮助。</p>
+
+<section>
+  <h2>先试一试</h2>
+  <p class="soft">建议用电脑。打开 <a href="https://dnepsmas.github.io/circuitlab/" target="_blank" rel="noopener">CircuitLab 网页版</a>，做到哪算哪。</p>
+  <ol>
+    <li>进入“主线”，玩“逻辑门之路”的前三关。</li>
+    <li>切到“实验台之路”，做完第一个实验后，再做三人表决器。</li>
+  </ol>
+</section>
+
+<form id="f">
+<fieldset>
+  <legend>你的情况</legend>
+  <div class="row-label" id="l1">你是</div>
+  <div class="row" role="radiogroup" aria-labelledby="l1" data-name="身份" data-opts="在读学生|老师|其他"></div>
+  <div class="row-label" id="l2">学过数字电路吗</div>
+  <div class="row" role="radiogroup" aria-labelledby="l2" data-name="数电基础" data-opts="没学过|正在学|学过"></div>
+  <div class="row-label" id="l3">用什么设备试的</div>
+  <div class="row" role="radiogroup" aria-labelledby="l3" data-name="设备" data-opts="电脑|平板|手机"></div>
+</fieldset>
+
+<fieldset>
+  <legend>做到哪一步了</legend>
+  <div class="row-label" id="l4">逻辑门之路前三关</div>
+  <div class="row" role="radiogroup" aria-labelledby="l4" data-name="前三关" data-opts="做完了|中途卡住|没做"></div>
+  <div class="row-label" id="l5">三人表决器</div>
+  <div class="row" role="radiogroup" aria-labelledby="l5" data-name="三人表决器" data-opts="做完了|中途卡住|没做"></div>
+</fieldset>
+
+<section>
+  <label class="q" for="t1">卡在哪一步？当时你以为该怎么做？</label>
+  <textarea id="t1" data-name="卡住的地方" placeholder="没卡住就写“没有”"></textarea>
+</section>
+<section>
+  <label class="q" for="t2">哪句话、哪个按钮看不懂？</label>
+  <textarea id="t2" data-name="看不懂的地方" placeholder="没有就写“没有”"></textarea>
+</section>
+<section>
+  <label class="q" for="t3">如果只能改一处，你最想改什么？</label>
+  <textarea id="t3" data-name="最想改的一处"></textarea>
+</section>
+
+<fieldset>
+  <legend>能在比赛答辩中匿名引用你的反馈吗？</legend>
+  <div class="row" role="radiogroup" aria-label="能否匿名引用" data-name="匿名引用" data-opts="可以|不可以"></div>
+  <p class="soft" style="margin:10px 0 0">只引用内容，不出现你的名字和头像。选“不可以”也照样欢迎反馈。</p>
+</fieldset>
+
+<button type="submit">生成并复制反馈</button>
+<p id="msg" role="status"></p>
+<textarea id="out" readonly hidden aria-label="反馈内容"></textarea>
+<p class="soft">这个页面不会上传任何内容。复制后，请粘贴到微信发给邀请你的人。</p>
+</form>
+</main>
+<script>
+(function () {
+  var KEY = 'circuitlab.feedback.v1', saved = {};
+  var form = document.getElementById('f'), msg = document.getElementById('msg'), out = document.getElementById('out');
+  try { saved = JSON.parse(localStorage.getItem(KEY)) || {}; } catch (e) { saved = {}; }
+  var groups = [].slice.call(document.querySelectorAll('.row[data-name]'));
+  var texts = [].slice.call(document.querySelectorAll('textarea[data-name]'));
+  groups.forEach(function (g) {
+    g.dataset.opts.split('|').forEach(function (o) {
+      var l = document.createElement('label'), i = document.createElement('input'), s = document.createElement('span');
+      l.className = 'opt'; i.type = 'radio'; i.name = g.dataset.name; i.value = o; s.textContent = o;
+      i.checked = saved[g.dataset.name] === o;
+      l.append(i, s); g.append(l);
+    });
+  });
+  texts.forEach(function (t) { t.value = saved[t.dataset.name] || ''; });
+  function read() {
+    var d = {};
+    groups.forEach(function (g) { var c = g.querySelector('input:checked'); d[g.dataset.name] = c ? c.value : ''; });
+    texts.forEach(function (t) { d[t.dataset.name] = t.value.trim(); });
+    return d;
+  }
+  form.addEventListener('input', function () {
+    try { localStorage.setItem(KEY, JSON.stringify(read())); } catch (e) { /* 存不了草稿也能照常填写 */ }
+  });
+  function say(text, cls) { msg.textContent = text; msg.className = cls; }
+  function legacyCopy() { out.focus(); out.select(); try { return document.execCommand('copy'); } catch (e) { return false; } }
+  form.addEventListener('submit', function (e) {
+    e.preventDefault();
+    var d = read(), miss = Object.keys(d).filter(function (k) { return !d[k]; });
+    if (miss.length) {
+      say('还差：' + miss.join('、'), 'err');
+      var first = document.querySelector('[data-name="' + miss[0] + '"]');
+      (first.tagName === 'TEXTAREA' ? first : first.querySelector('input')).focus();
+      return;
+    }
+    var n = new Date(), p = function (x) { return String(x).padStart(2, '0'); };
+    out.value = '【CircuitLab 试用反馈】\n时间：' + n.getFullYear() + '-' + p(n.getMonth() + 1) + '-' + p(n.getDate()) + ' ' + p(n.getHours()) + ':' + p(n.getMinutes()) + '\n' +
+      Object.keys(d).map(function (k) { return k + '：' + d[k]; }).join('\n');
+    out.hidden = false;
+    var done = function (ok) { ok ? say('已复制，去微信粘贴发送吧。', 'ok') : say('没能自动复制，请长按下面的文字，全选后复制。', 'err'); };
+    if (navigator.clipboard && window.isSecureContext) {
+      navigator.clipboard.writeText(out.value).then(function () { done(true); }, function () { done(legacyCopy()); });
+    } else { done(legacyCopy()); }
+  });
+})();
+</script>
+</body>
+</html>
