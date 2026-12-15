@@ -4,6 +4,6 @@
 
 **在线使用：<https://dnepsmas.github.io/circuitlab/>**
 
-- 本仓库只包含构建好的静态网页（版本 2.2.1），由 GitHub Pages 托管。
+- 本仓库只包含构建好的静态网页（版本 2.2.2），由 GitHub Pages 托管。
 - 电路、主线进度与设置保存在浏览器本地，刷新后自动恢复。
 - AI 工作台需要自备 DeepSeek API Key；网页版由浏览器直连 DeepSeek，可能受网络或跨域限制，推荐使用 Windows 桌面版（安装版 / 便携版 exe）。
